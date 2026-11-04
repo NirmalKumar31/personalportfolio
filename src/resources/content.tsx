@@ -222,15 +222,6 @@ const about: About = {
             identified the largest conversion bottleneck with 41% of total drop-offs and
             prioritized 10 high-intent prospects for follow-up.
           </>,
-          <>
-            Cross-referenced contract and product-deployment data across 20+ clients, mapping
-            usage trends to identify low-adoption offerings and present product expansion
-            opportunities to business stakeholders.
-          </>,
-          <>
-            Prototyped an LLM-assisted workflow to summarize open-ended user feedback and
-            highlight critical adoption barriers.
-          </>,
         ],
         images: [],
       },

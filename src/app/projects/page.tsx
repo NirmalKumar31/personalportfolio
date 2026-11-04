@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getPosts } from "@/utils/utils";
 import { about } from "@/resources";
 import styles from "./projects.module.css";
@@ -51,7 +50,7 @@ export default function Projects() {
             const hasImage = project.metadata.images && project.metadata.images.length > 0;
             const icon = PROJECT_ICONS[project.slug];
             return (
-              <Link key={project.slug} href={`/work/${project.slug}`} className={styles.projectCard} prefetch>
+              <a key={project.slug} href={project.metadata.link} target="_blank" rel="noopener noreferrer" className={styles.projectCard}>
                 <div className={styles.cardImage}>
                   {hasImage ? (
                     <img src={project.metadata.images[0]} alt={project.metadata.title} />
@@ -73,7 +72,7 @@ export default function Projects() {
                     </div>
                   )}
                 </div>
-              </Link>
+              </a>
             );
           })}
         </div>
