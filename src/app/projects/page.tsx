@@ -22,6 +22,7 @@ const PROJECT_ICONS: Record<string, string> = {
   "aml-evaluation-harness": "🏦",
   "agentic-analytics-engine": "📊",
   "agentic-research-engine": "🔬",
+  "social-engagement-intelligence": "📱",
 };
 
 export default function Projects() {

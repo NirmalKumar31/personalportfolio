@@ -12,19 +12,19 @@ const PROTOCOLS = [
   {
     name: "Dinucleotide-matched negatives",
     tag: "Protocol A",
-    desc: "Negative windows are matched to the positives on dinucleotide frequencies. This is the tightest composition constraint: it achieves a lower median GC gap than GC-matching and cuts dinucleotide mismatch 2.27-fold, producing a composition baseline of 0.627 and the most headroom for a sequence model to contribute.",
+    desc: "Negatives are matched to positives on dinucleotide frequencies. This is the strictest composition constraint: it achieves a lower median GC gap than GC-matching and cuts dinucleotide mismatch 2.27-fold. Composition baseline: 0.627. Most headroom for a sequence model to contribute.",
     delta: "+0.0663 incremental AUROC",
   },
   {
     name: "GC-matched negatives",
     tag: "Protocol B",
-    desc: "Negatives are matched on overall GC content. GC is a single summary statistic, so dinucleotide patterns can remain mismatched — a looser constraint than Protocol A. The composition baseline rises to 0.783 and the measured incremental contribution falls accordingly.",
+    desc: "Negatives are matched on overall GC content only. GC is a single summary statistic, so dinucleotide patterns can remain mismatched, making this a looser constraint than Protocol A. Composition baseline rises to 0.783 and measured incremental contribution falls accordingly.",
     delta: "+0.0265 incremental AUROC",
   },
   {
     name: "Bias-aware negatives",
     tag: "Protocol C",
-    desc: "Negatives are drawn from other proteins' binding sites rather than randomly sampled windows. This arm is not a third setting of the same composition-matching knob: only 20% of pairs end up composition-matched, and not by design. The high composition baseline (0.825) leaves little headroom for a model to add anything.",
+    desc: "Negatives are drawn from other proteins' binding sites rather than randomly sampled windows. Only 20% of pairs end up composition-matched, and not by design. The high composition baseline (0.825) leaves little headroom for a model to add anything.",
     delta: "+0.0122 incremental AUROC",
   },
 ];
@@ -113,30 +113,6 @@ export default function Research() {
 
       <motion.hr variants={fade} className={styles.divider} />
 
-      {/* Why I built this */}
-      <motion.div variants={fade} className={styles.section}>
-        <h2 className={styles.sectionTitle}>Where this came from</h2>
-        <p className={styles.body}>
-          The original goal was to see whether a model trained to predict RNA-binding protein
-          binding sites could also flag disease-causing variants. For a while it looked promising:
-          SpliceBERT separated pathogenic from benign non-coding variants at 0.83 AUROC without
-          ever seeing a disease label.
-        </p>
-        <p className={styles.body}>
-          Then I built the control. Evolutionary conservation alone, with no sequence model at all,
-          reached 0.91. Scoring each variant with a different protein&apos;s model still reached 0.68.
-          The model was contributing something, but far less than the AUROC suggested, and most of
-          what looked protein-specific was not.
-        </p>
-        <p className={styles.body}>
-          While checking that, what kept getting in the way was the negatives. Every AUROC I
-          computed depended on which windows I had decided to call &ldquo;not bound&rdquo;, and I
-          could not find a paper in the literature that reported what a plain nucleotide counter
-          scores on its own negative set. So I stopped chasing a better model number and measured
-          the thing all the numbers rest on.
-        </p>
-      </motion.div>
-
       {/* Key numbers */}
       <motion.div variants={fade} className={styles.section}>
         <h2 className={styles.sectionTitle}>Key numbers</h2>
@@ -164,15 +140,14 @@ export default function Research() {
           </p>
         </div>
         <p className={styles.body}>
-          The movement is not an AUROC artifact. It survives five estimands including unbounded
-          deviance. It holds for a 7089-parameter CNN and a fine-tuned SpliceBERT. And it
-          replicates directionally on 135 held-out datasets from Horlacher et al. 2023, a benchmark
-          I did not build, covering 108 proteins.
+          The movement survives five estimands including unbounded deviance, holds for a 7089-parameter
+          CNN and a fine-tuned SpliceBERT, and replicates directionally on 135 held-out datasets from
+          Horlacher et al. 2023 covering 108 proteins.
         </p>
         <p className={styles.body}>
-          The practical implication is narrow but firm: report a composition-only AUROC under the
-          same negative-set protocol as the sequence-model AUROC. Incremental contributions
-          computed under different protocols are not comparable.
+          Practical implication: report a composition-only AUROC under the same negative-set protocol
+          as the sequence-model AUROC. Incremental contributions computed under different protocols
+          are not comparable.
         </p>
       </motion.div>
 
@@ -183,7 +158,7 @@ export default function Research() {
           Across all three arms the positives, model architecture, source peaks, and fold design
           stay fixed. Protocols A and B vary the composition-matching constraint on randomly
           sampled windows. Protocol C changes the candidate pool entirely, drawing from other
-          proteins&apos; binding sites rather than varying a matching threshold.
+          proteins&apos; binding sites.
         </p>
         <div className={styles.protocolGrid}>
           {PROTOCOLS.map((p) => (
@@ -197,54 +172,30 @@ export default function Research() {
         </div>
       </motion.div>
 
-      {/* Cross-fitting */}
-      <motion.div variants={fade} className={styles.section}>
-        <h2 className={styles.sectionTitle}>Estimator choice matters too</h2>
-        <p className={styles.body}>
-          The standard two-stage estimator used in the literature returns a non-zero incremental
-          contribution even when the model contains no information the composition baseline does not.
-          Applied to that null case, it returns values between +0.011 and +0.014, which is 90% of
-          the smallest arm&apos;s reported increment.
-        </p>
-        <p className={styles.body}>
-          Cross-fitting cuts this floor by at least 95% and lands within 0.0005 of the known zero.
-          The protocol span shrinks from 5.42-fold to 4.84-fold under cross-fitting, which is why
-          the cross-fitted estimate is reported as primary throughout the paper.
-        </p>
-      </motion.div>
-
       {/* Verification */}
       <motion.div variants={fade} className={styles.section}>
-        <h2 className={styles.sectionTitle}>Verification and reproducibility</h2>
+        <h2 className={styles.sectionTitle}>Reproducibility</h2>
         <p className={styles.body}>
-          Every number in the paper is committed to the repository alongside the code that produces
-          it. A standalone verifier checks 1156 numeric assertions against a golden-value file,
-          fails loudly on any disagreement, and works offline with no cloud credentials or GPU.
+          Every number in the paper is committed alongside the code that produces it. A standalone
+          verifier checks 1156 numeric assertions against a golden-value file and fails loudly on
+          any disagreement. Works offline with no cloud credentials or GPU.
         </p>
         <div className={styles.codeBlock}>
-          <span className={styles.codeComment}># clone, install, verify — no cloud account needed</span>{"\n"}
+          <span className={styles.codeComment}># clone, install, verify</span>{"\n"}
           git clone https://github.com/NirmalKumar31/rbp-protocol-calibration.git{"\n"}
           cd rbp-protocol-calibration{"\n"}
           pip install -e . -c constraints.txt{"\n\n"}
-          <span className={styles.codeComment}># runs 1156 assertions against committed evidence</span>{"\n"}
           PYTHONPATH=src python scripts/verify.py --local results/tables{"\n\n"}
-          <span className={styles.codeGreen}>{"# → 1156/1156 PASSED (1018 this paper · 136 earlier study · 2 harness)"}</span>
+          <span className={styles.codeGreen}>{"# 1156/1156 PASSED"}</span>
         </div>
-        <p className={styles.body}>
-          285 AUROCs are recomputed from committed per-window scores rather than compared against a
-          stored value, and the headline contrast is recomputed from raw sequence. Two of the neural
-          sweeps are committed rather than rebuilt by the default path; the provenance file names
-          which tables belong to which category.
-        </p>
       </motion.div>
 
       {/* Infrastructure */}
       <motion.div variants={fade} className={styles.section}>
         <h2 className={styles.sectionTitle}>Infrastructure</h2>
         <p className={styles.body}>
-          The CPU-heavy preprocessing and fold scoring ran on GCP Batch with results written to GCS.
-          GPU fine-tuning used Modal, which handled container provisioning and returned scores
-          locally rather than back to GCS. Final analysis and figure generation ran locally against
+          CPU-heavy preprocessing and fold scoring ran on GCP Batch with results written to GCS.
+          GPU fine-tuning used Modal. Final analysis and figure generation ran locally against
           the downloaded tables.
         </p>
         <div className={styles.tagRow}>

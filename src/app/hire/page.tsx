@@ -12,18 +12,18 @@ const fade = {
 const SKILLS = [
   {
     title: "Data Engineering",
-    desc: "I build pipelines that handle real production loads. At Ideatec, I used Azure Synapse and PySpark to backfill 900M+ rows from on-prem into Azure Data Lake and set up daily ingestion — cutting data latency from days to under 3 hours. At Diggibyte, I built an Azure Data Factory pipeline to pull and flatten nested JSON from a REST API, and configured Delta Lake in Databricks so time-range queries only scan what they actually need, bringing scan volume down from 500 GB to 350 GB. On the orchestration and transformation side, I'm comfortable with dbt for modeling and Airflow for scheduling. I've also worked with Snowflake for cloud data warehousing across academic and personal projects.",
+    desc: "Production pipelines on Azure and AWS. At Ideatec, used Azure Synapse and PySpark to backfill 900M+ rows into ADLS Gen2 and automate 2M+ daily loads. At Diggibyte, built an ADF pipeline to flatten nested JSON from a REST API and cut scan volume from 500 GB to 350 GB via Delta Lake partitioning. Comfortable with dbt, Airflow, and Snowflake.",
     tags: ["Azure Synapse", "PySpark", "ADF", "Databricks", "Delta Lake", "dbt", "Airflow", "Snowflake"],
   },
   {
     title: "Analytics & BI",
-    desc: "SQL is the tool I reach for most, and I use it for everything from data quality checks to exploratory analysis. At Fidelity I worked with social media data, marketing mix model outputs, and multi-touch attribution across a large client asset base — the kind of work where the numbers mean something to the business, not just the dashboard. I build in Tableau and Power BI, and I'm comfortable owning the full chain from the query to the view someone else uses to make a call. Outside work, my MBTA on-time performance project used Python and SQL to dig into how transit delays actually pattern across routes and time.",
-    tags: ["SQL", "Python", "Tableau", "Power BI", "Pandas", "Snowflake"],
+    desc: "SQL for everything from quality checks to attribution analysis. At Fidelity, analyzed social and marketing data across a large client base, owned end-to-end dashboards in Tableau and Power BI, and ran an A/B test across 140K users. Comfortable with the full chain from query to view.",
+    tags: ["SQL", "Python", "Tableau", "Power BI", "Pandas", "DAX", "Snowflake"],
   },
   {
     title: "Machine Learning & AI",
-    desc: "I've applied ML across different problem types. At Ideatec, I used clustering to perform root-cause analysis on sensor data, pinpointing a dominant failure pattern linked to 72% of equipment breakdowns. My grad school work includes an LA crime pattern analysis, a transit delay prediction model on 2+ years of MBTA data, and an end-to-end computational biology pipeline comparing a CNN against three RNA foundation models (RNA-FM with LoRA, RNABERT, SpliceBERT) across 16 RNA-binding proteins on an HPC cluster — SpliceBERT reached AUROC 0.893 and transferred to ClinVar variant-effect scoring with AUROC 0.837 on noncoding variants without any disease-label training. I'm comfortable with the full workflow from feature engineering and model selection to evaluation and HPC job orchestration.",
-    tags: ["scikit-learn", "PyTorch", "XGBoost", "CNN", "LoRA", "HuggingFace", "PySpark", "Slurm"],
+    desc: "Applied across clustering for root-cause analysis, transit delay prediction on 150M+ MBTA records, and a computational biology pipeline comparing CNN and RNA foundation models across 94 datasets. SpliceBERT reached AUROC 0.893 and transferred to variant-effect scoring with AUROC 0.837 on noncoding variants without disease-label training.",
+    tags: ["scikit-learn", "PyTorch", "XGBoost", "LangChain", "LangGraph", "LoRA", "HuggingFace"],
   },
 ];
 
@@ -36,35 +36,30 @@ export default function Hire() {
       variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } } }}
     >
       {/* Header */}
-      <motion.div variants={fade}  className={styles.header}>
-        <h1 className={styles.heading}>Hire me!</h1>
+      <motion.div variants={fade} className={styles.header}>
+        <h1 className={styles.heading}>Available for Full-Time Roles</h1>
         <p className={styles.subtitle}>
-          <em>Interested in hiring me? Read here to see what I can do!</em>
+          Data analyst, data engineer, or analytics engineering roles. Available immediately.
         </p>
         <div className={styles.pills}>
-          <span className={styles.pill}>Actively looking for full time roles</span>
+          <span className={styles.pill}>Actively looking for full-time roles</span>
           <span className={styles.pill}>Available immediately</span>
         </div>
       </motion.div>
 
-      <motion.hr variants={fade}  className={styles.divider} />
+      <motion.hr variants={fade} className={styles.divider} />
 
       {/* Intro */}
-      <motion.p variants={fade}  className={styles.intro}>
-        Thanks for stopping by! I am actively looking for a{" "}
-        <strong>data analyst, data engineer, analytics engineer, or data science role</strong> and available
-        to start <strong>immediately</strong>. I've spent around 1.5 years building real data systems across
-        multiple companies, working on production data pipelines, marketing analytics at scale, and
-        building systems that real teams actually depended on. I am ready to learn more and contribute to the team
-        and help you achieve your goals.
+      <motion.p variants={fade} className={styles.intro}>
+        I&apos;m actively looking for roles in{" "}
+        <strong>data analytics, data engineering, or analytics engineering</strong>. Around 1.5 years
+        building production pipelines, marketing analytics at scale, and ML systems across multiple
+        companies. I can start immediately.
       </motion.p>
 
       {/* What can I do */}
-      <motion.div variants={fade}  className={styles.section}>
-        <h2 className={styles.sectionTitle}>What can I do?</h2>
-        <p className={styles.sectionNote}>
-          <em>These areas are not siloed — most of my best work sits at the intersection of several. I am up to the challenge of combining them.</em>
-        </p>
+      <motion.div variants={fade} className={styles.section}>
+        <h2 className={styles.sectionTitle}>What I do</h2>
         <div className={styles.skillCards}>
           {SKILLS.map((s) => (
             <div key={s.title} className={styles.skillCard}>
@@ -128,7 +123,7 @@ export default function Hire() {
       </motion.div>
 
       {/* Location & Work Eligibility */}
-      <motion.div variants={fade}  className={styles.section}>
+      <motion.div variants={fade} className={styles.section}>
         <h2 className={styles.sectionTitle}>Location &amp; Work Eligibility</h2>
         <div className={styles.eligibilityGrid}>
           <div className={styles.eligibilityCard}>
@@ -138,9 +133,8 @@ export default function Hire() {
             </div>
             <p className={styles.eligibilityDesc}>
               Authorized to work on <strong>OPT + STEM extension</strong> (up to 3 years) immediately.{" "}
-              <strong>No sponsorship needed to start.</strong> Eligible for H-1B sponsorship thereafter.{" "}
-              There is <strong>no need for the employer to pay the $100,000 fee</strong> to sponsor my H-1B
-              since I am transitioning from F1 to H-1B.
+              <strong>No sponsorship needed to start.</strong> Eligible for H-1B sponsorship thereafter.
+              No employer fee required to transition from F1 to H-1B.
             </p>
           </div>
           <div className={styles.eligibilityCard}>
@@ -156,10 +150,10 @@ export default function Hire() {
       </motion.div>
 
       {/* Closing */}
-      <motion.div variants={fade}  className={styles.closing}>
+      <motion.div variants={fade} className={styles.closing}>
         <hr className={styles.divider} />
         <p className={styles.closingText}>
-          <em>Feel free to go through my Work and Projects sections to see what I&apos;ve actually worked on and built. If something resonates, please reach out.</em>
+          <em>Go through the Work and Projects sections to see what I&apos;ve built. If something resonates, reach out.</em>
         </p>
         <div className={styles.cta}>
           <Link href="/contact" className={`${styles.btnPrimary} ctaWhite`}>Get in touch →</Link>

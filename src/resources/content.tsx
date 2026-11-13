@@ -112,12 +112,17 @@ const about: About = {
       {
         company: "Fidelity Investments",
         timeframe: "July 2025 – December 2025",
-        role: "Data Analyst, Marketing & Social Analytics",
+        role: "Data Analyst",
         achievements: [
           <>
-            Built the team&apos;s first automated Snowflake reporting system to compute and track
-            KPIs, eliminating manual analysis and reducing report preparation time by 95% and
-            giving stakeholders self-service access to insights on demand.
+            Built the team&apos;s first automated reporting/analytics pipeline in Snowflake to
+            compute and track KPIs, eliminating manual analysis and reducing report preparation
+            time by 95%.
+          </>,
+          <>
+            Evaluated an A/B test across 140K unique users using SQL and Python statistical
+            testing, identifying a 9% cost per acquisition reduction that prompted leadership
+            to scale the winning variant.
           </>,
           <>
             Developed a two-stage SQL data quality framework that automatically flagged
@@ -127,12 +132,12 @@ const about: About = {
           <>
             Identified high-value customer-channel segments across $35.6B in client asset inflows
             through impact-per-impression analysis using Power BI and DAX, translating insights
-            into four strategies for customer acquisition.
+            into 4 strategies for customer acquisition.
           </>,
           <>
-            Defined 5 core customer engagement KPIs with cross-functional analytics teams across
-            agile sprints, establishing a standardized measurement framework adopted for
-            executive reporting.
+            Analyzed 270K+ social media interactions by content type, platform, and timing using
+            SQL window functions, uncovering platform-specific behavioral patterns tied to
+            13% higher user engagement.
           </>,
           <>
             Formulated and initiated a hypothesis-driven analytical workflow to study customer
@@ -140,24 +145,9 @@ const about: About = {
             activity to identify potential early-warning signals.
           </>,
           <>
-            Analyzed 270K+ social media interactions by content type, platform and timing using
-            SQL window functions, uncovering platform-specific behavioral patterns tied to
-            13% higher user engagement.
-          </>,
-          <>
-            Performed social listening on brand and product sentiment, surfacing a spike in
-            negative reaction to a flagship product launch and flagging the product-perception
-            risk to product and marketing teams.
-          </>,
-          <>
-            Defined core engagement metrics across a multi-channel ecosystem, translating
-            community interaction data into actionable insights to terminate underperforming
-            assets and maximize content reach.
-          </>,
-          <>
-            Evaluated an A/B test across 140K unique users using SQL and Python statistical
-            testing, identifying a 9% cost per acquisition reduction that prompted leadership
-            to scale the winning variant.
+            Defined 5 core customer engagement KPIs with cross-functional analytics teams across
+            agile sprints, establishing a standardized measurement framework adopted for
+            executive reporting.
           </>,
           <>
             Audited weekly spend and conversion data across 20 paid channels using advance Excel,
@@ -172,38 +162,30 @@ const about: About = {
         role: "Data Science Intern",
         achievements: [
           <>
-            Developed an LSTM autoencoder in Azure ML to detect anomalies in multivariate sensor
-            telemetry, surfacing 82% of confirmed equipment failures at least four hours before
-            they occurred.
-          </>,
-          <>
-            Built a scalable Azure Synapse pipeline, backfilling 900M+ rows of historical
-            telemetry into ADLS Gen2 and automating 2M+ daily data loads to feed production
-            ML models.
-          </>,
-          <>
-            Performed root-cause analysis using PCA and K-Means clustering on sensor telemetry,
-            pinpointing the dominant failure pattern driving 72% of equipment failures.
+            Developed an LSTM autoencoder predictive model in Azure ML to detect anomalies in
+            sensor telemetry, identifying 82% of confirmed equipment failures at least 4 hours
+            in advance.
           </>,
           <>
             Built a unified relational data model in Azure SQL, integrating 8+ data sources to
-            support recurring reporting and ad hoc analysis.
+            support reporting and ad hoc analysis.
           </>,
           <>
-            Validated schema, duplicate, and timestamp conditions with PySpark, improving trust
-            in downstream dashboards and daily metrics.
+            Created a scalable pipeline in Azure Synapse, backfilling 900M+ rows of historical
+            telemetry data into ADLS Gen2 and automating ingestion of 2M+ records daily to feed
+            production machine learning models.
           </>,
           <>
-            Quantified the operational impact of predictive-maintenance alerts using SQL,
-            projecting a 31% decrease in machine downtime.
+            Performed root-cause analysis via PCA and K-Means clustering, isolating a pattern
+            associated with 72% of equipment downtime.
           </>,
           <>
-            Designed a Power BI dashboard with anomaly-score and alerts, helping the operations
-            team to shift to proactive maintenance.
+            Estimated the operational impact of predictive maintenance using SQL, projecting a
+            31% decrease in machine downtime.
           </>,
           <>
-            Version-controlled data workflows in Git, utilizing structured branching to
-            streamline code reviews and ensure reliable deployments.
+            Designed a Power BI dashboard with anomaly scores and alerts, helping the operations
+            team shift to proactive maintenance.
           </>,
         ],
         images: [],
@@ -214,13 +196,13 @@ const about: About = {
         role: "Data Analyst Intern",
         achievements: [
           <>
-            Built an Excel Solver allocation model using deployment forecasts and location-level
-            stock; redirected 15% excess inventory and reduced planned quarterly purchases.
+            Built an Excel Solver model using deployment forecasts and stock, moved 15% excess
+            inventory and cut planned Q1 purchases.
           </>,
           <>
             Reconstructed the B2B acquisition funnel across 200+ prospects using SQL and Excel,
-            identified the largest conversion bottleneck with 41% of total drop-offs and
-            prioritized 10 high-intent prospects for follow-up.
+            identifying the largest conversion bottleneck accounting for 41% of total drop-offs
+            and prioritizing 10 high-intent prospects for follow-up.
           </>,
         ],
         images: [],
@@ -238,10 +220,6 @@ const about: About = {
           <>
             Optimized PySpark workloads in Databricks by partitioning Delta tables on time-based
             columns, reducing scanned data from 500 GB to 350 GB through partition pruning.
-          </>,
-          <>
-            Transformed raw data into Databricks gold Delta tables, adding Delta Live Tables
-            validations to eliminate manual data cleanup.
           </>,
         ],
         images: [],

@@ -1,0 +1,32 @@
+---
+title: "Social Engagement Intelligence: Feed Experimentation & Product Analytics"
+publishedAt: "2026-10-15"
+summary: "Compared user behavior across 3 feed ranking designs in a 60K-user experiment. The highest-engagement design raised churn by 17%. Recommended an alternative that kept most of the engagement gain while cutting churn by 11%."
+images: []
+projectType: "Personal Project"
+tags: ["Python", "SQL", "CUPED", "Causal ML", "Streamlit", "Power BI", "Survival Analysis"]
+link: "https://github.com/NirmalKumar31/social-engagement-intelligence-pro"
+team:
+  - name: "Nirmalkumar Thirupallikrishnan Kesavan"
+    role: "Data Scientist"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/nirmalkumartk/"
+---
+
+## Overview
+
+Ran a three-arm experiment on feed ranking designs across 60K users. The design with the highest engagement rate (+11.5%) also raised 30-day churn by 17%. Recommended an alternative that preserved most of the engagement lift while reducing churn by 11%.
+
+## The problem
+
+A product team ran an A/B/C test but evaluated on a single metric: engagement rate. The highest-engagement design looked like a clear winner until churn numbers came in. The standard analysis missed the tradeoff because it did not account for correlated pre-experiment behavior or downstream retention effects.
+
+## What was built
+
+Applied CUPED (Controlled-experiment Using Pre-Experiment Data) to reduce variance and sharpen effect estimates. Used sequential testing for early stopping without inflating false positives. Added survival and churn modeling to measure retention impact, and causal ML to estimate heterogeneous treatment effects across user segments.
+
+Delivered findings through a Streamlit dashboard and Power BI report, with Monte Carlo simulations to quantify business impact across scenarios.
+
+## Key result
+
+The recommended design kept 85% of the engagement lift while reducing churn 11% relative to the highest-engagement variant, producing a better expected lifetime value per user.
