@@ -131,8 +131,8 @@ const about: About = {
           </>,
           <>
             Identified high-value customer-channel segments across $35.6B in client asset inflows
-            through impact-per-impression analysis using Power BI and DAX, translating insights
-            into 4 strategies for customer acquisition.
+            through impact-per-impression analysis of MMM data using Power BI and DAX, translating
+            insights into 4 strategies for customer acquisition.
           </>,
           <>
             Analyzed 270K+ social media interactions by content type, platform, and timing using
@@ -141,7 +141,7 @@ const about: About = {
           </>,
           <>
             Formulated and initiated a hypothesis-driven analytical workflow to study customer
-            escalation paths, examining past social issue incidents and prior cross-channel
+            complaint journey paths, examining past social issue incidents and prior cross-channel
             activity to identify potential early-warning signals.
           </>,
           <>
