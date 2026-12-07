@@ -99,7 +99,7 @@ const about: About = {
         all three depending on what the problem needed, and honestly I think that's made me better
         at each of them.
         <br /><br />
-        I'm finishing up my master's at Northeastern this summer and actively looking for full-time
+        I completed my master's at Northeastern in August 2026 and am actively looking for full-time
         opportunities. Please go through the site to explore my work. If something I've built looks
         interesting to you, I'd love to talk. Reach out through my socials.
       </>
@@ -235,7 +235,7 @@ const about: About = {
         name: "Northeastern University · Boston, MA",
         description: (
           <>
-            CGPA: 3.8 · Expected August 2026
+            CGPA: 3.8 · August 2026
             <br /><br />
             <strong>Coursework</strong>
             <br />
