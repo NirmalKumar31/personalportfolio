@@ -46,6 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="portfolioRight">
               <TopBar />
               <main className="portfolioMain">{children}</main>
+              <footer style={{ padding: "1rem 2rem 1.5rem", textAlign: "center", fontSize: "0.72rem", color: "var(--color-muted)", borderTop: "1px solid var(--color-border)" }}>
+                Built with Next.js · Deployed on Vercel
+              </footer>
             </div>
           </div>
         </Providers>

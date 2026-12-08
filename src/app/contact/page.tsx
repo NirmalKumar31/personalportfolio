@@ -89,8 +89,6 @@ export default function Contact() {
             <span className={styles.termVal}>Azure · AWS · scikit-learn · TensorFlow</span>
           </div>
           <div className={styles.termSpacer} />
-          <div className={styles.termComment}>Running eligibility check...</div>
-          <div className={styles.termCheck}>✓ OPT + STEM. No sponsorship needed to start</div>
           <div className={styles.termCheck}>✓ Available immediately</div>
           <div className={styles.termCheck}>✓ MS Data Analytics Engineering · Northeastern · GPA: 3.8</div>
           <div className={styles.termSpacer} />

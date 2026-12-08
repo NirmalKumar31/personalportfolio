@@ -122,21 +122,10 @@ export default function Hire() {
         </a>
       </motion.div>
 
-      {/* Location & Work Eligibility */}
+      {/* Location */}
       <motion.div variants={fade} className={styles.section}>
-        <h2 className={styles.sectionTitle}>Location &amp; Work Eligibility</h2>
+        <h2 className={styles.sectionTitle}>Location</h2>
         <div className={styles.eligibilityGrid}>
-          <div className={styles.eligibilityCard}>
-            <div className={styles.eligibilityCardHeader}>
-              <span className={styles.eligibilityIcon}>🇺🇸</span>
-              <strong>United States</strong>
-            </div>
-            <p className={styles.eligibilityDesc}>
-              Authorized to work on <strong>OPT + STEM extension</strong> (up to 3 years) immediately.{" "}
-              <strong>No sponsorship needed to start.</strong> Eligible for H-1B sponsorship thereafter.
-              No employer fee required to transition from F1 to H-1B.
-            </p>
-          </div>
           <div className={styles.eligibilityCard}>
             <div className={styles.eligibilityCardHeader}>
               <span className={styles.eligibilityIcon}>📍</span>

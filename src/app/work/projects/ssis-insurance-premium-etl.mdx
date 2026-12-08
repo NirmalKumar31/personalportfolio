@@ -1,0 +1,77 @@
+---
+title: "SSIS Insurance Premium ETL Pipeline"
+publishedAt: "2026-10-20"
+summary: "A rerunnable SSIS ETL pipeline for monthly insurance premium transactions. Validates and loads CSV data into SQL Server with per-row reject handling, TRY/CATCH rollback on error, and a load log that records received, loaded, and rejected counts on every run."
+images: []
+projectType: "Personal Project"
+tags: ["SSIS", "SQL Server", "T-SQL", "ETL", "SSMS"]
+link: "https://github.com/NirmalKumar31/SSIS_insurance_premium_demo"
+team:
+  - name: "Nirmalkumar Thirupallikrishnan Kesavan"
+    role: "Data Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/nirmalkumartk/"
+---
+
+## Overview
+
+A production-pattern ETL pipeline that loads monthly insurance premium transaction files into SQL Server. The pipeline is idempotent, handles bad rows without failing the load, rolls back cleanly on hard errors, and writes a full load summary on every run.
+
+## Pipeline
+
+An SSIS package (`LoadPremium.dtsx`) orchestrates two steps: clearing staging, then calling a stored procedure that does validation, load, and logging in a single transaction.
+
+```
+SSIS package
+  → usp_clear_staging          (truncate stg_premium)
+  → Flat File source → stg_premium
+      [on failure] → load_log: FAILED + error message
+  → usp_load_premium @file_name
+      → validate each row (state mapping, coverage, date, premium range)
+      → good rows → fact_premium via MERGE on txn_id
+      → bad rows  → reject_rows with reason
+      → log row counts → load_log
+```
+
+## Validation and reject handling
+
+Each staging row is checked in a single `SELECT … CASE`:
+
+- **State mapping:** LEFT JOIN to `dbo.state_map`; unrecognized state codes are rejected.
+- **Coverage:** must match a row in `dbo.dim_coverage` (AUTO or HOME).
+- **Date and premium:** `TRY_CONVERT` on transaction date; premium must be greater than 0.
+
+Failing rows go to `dbo.reject_rows` with the rejection reason. The good rows continue to load.
+
+## Idempotent load
+
+Good rows are upserted into `dbo.fact_premium` via `MERGE ON txn_id`. Re-sending a corrected transaction updates the existing row instead of duplicating it.
+
+## Error handling and rollback
+
+Two layers:
+
+**SQL layer:** the entire load runs inside `BEGIN TRANSACTION … TRY/CATCH`. Any database-level error (such as a primary-key violation from a duplicate transaction) rolls back the whole load, writes the error message to `load_log` with status `ERROR`, and re-throws so the SSIS task also fails. No partial loads persist.
+
+**SSIS layer:** a failure precedence constraint on the flat-file step catches a missing or unreadable file and writes a `FAILED` row to `load_log` before the package exits.
+
+## Load log
+
+Every run appends one row to `dbo.load_log`:
+
+**file_name · run_time · status · rows_received · rows_loaded · rows_rejected · error_message**
+
+This gives a full audit trail of every load attempt.
+
+## Test cases
+
+| File | Received | Loaded | Rejected | Outcome |
+|------|----------|--------|----------|---------|
+| `premium_2025_01.csv` | 10 | 7 | 3 | Unmapped state, invalid premium, unknown coverage |
+| `premium_2025_02.csv` | 6 | 5 | 1 | Negative premium; txn 1004 corrected via MERGE |
+| `premium_2025_03_broken.csv` | — | 0 | — | Duplicate txn 1017 triggers PK violation; full rollback |
+| Missing file | — | 0 | — | SSIS failure path; FAILED row in log |
+
+## Stack
+
+**SQL Server 2022, SSMS, Visual Studio 2022, SSIS (SQL Server Integration Services)**

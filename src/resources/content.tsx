@@ -150,7 +150,7 @@ const about: About = {
             executive reporting.
           </>,
           <>
-            Audited weekly spend and conversion data across 20 paid channels using advance Excel,
+            Audited weekly spend and conversion data across 20 paid channels using advanced Excel,
             resolving discrepancies before attribution skew distorted downstream reporting.
           </>,
         ],
